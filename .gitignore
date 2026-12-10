@@ -1,0 +1,10 @@
+out/
+outtest/
+build/
+dist/
+.gradle/
+*.class
+.idea/
+.vscode/
+*.iml
+.step

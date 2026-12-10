@@ -1,0 +1,54 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'ua.kpi.shell'
+version = '1.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation files('lib/junit-4.13.2.jar', 'lib/hamcrest-core-1.3.jar')
+}
+
+sourceSets {
+    main { java.srcDir 'src/main/java' }
+    test { java.srcDir 'src/test/java' }
+}
+
+application {
+    mainClass = 'ua.kpi.shell.Launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    archiveBaseName = 'shell'
+    manifest {
+        attributes 'Main-Class': 'ua.kpi.shell.Launcher'
+    }
+}
+
+test {
+    useJUnit()
+    systemProperty 'file.encoding', 'UTF-8'
+}
+
+// Наскрізна перевірка: gradle integrationCheck
+tasks.register('integrationCheck', JavaExec) {
+    group = 'verification'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'ua.kpi.shell.IntegrationCheck'
+    jvmArgs '-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8'
+}

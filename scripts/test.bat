@@ -1,5 +1,5 @@
 @echo off
-rem Збірка програми та запуск модульних тестів (Windows). Потрібен лише JDK 21.
+rem Build and run unit tests (Windows). Only JDK 21 is required.
 setlocal
 cd /d "%~dp0.."
 call scripts\build.bat || exit /b 1

@@ -165,8 +165,8 @@ public class ShellServerTest {
     @Test
     public void cancelStopsLongOperation() throws Exception {
         Path big = Files.createDirectory(root.resolve("big"));
-        for (int i = 0; i < 40; i++) {
-            Files.write(big.resolve("f" + i), new byte[2_000_000]);
+        for (int i = 0; i < 4; i++) {
+            Files.write(big.resolve("f" + i), new byte[8_000_000]);
         }
         Files.createDirectory(root.resolve("dst"));
         Socket s = login();
